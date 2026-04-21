@@ -27,14 +27,15 @@ function dibujarSuelo() {
   ctx.fillStyle = "blue";
   ctx.fillRect(0, canvas.height - 20, canvas.width, 20);
 }
-
+// mover personaje
 function dibujarPersonaje() {
   ctx.fillStyle = "yellow";
   ctx.fillRect(personajeX, personajeY, personajeAncho, personajeAlto);
 }
-
+// mover de izquierda a derecha 
 function moverIzquierda() { if (personajeX > 0) personajeX -= 20; }
 function moverDerecha() { if (personajeX + personajeAncho < canvas.width) personajeX += 20; }
 function bajarEstrella() {}
+
 
 iniciarJuego();
