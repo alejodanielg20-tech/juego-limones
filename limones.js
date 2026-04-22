@@ -7,7 +7,7 @@ let personajeX = canvas.width / 2 - personajeAncho / 2;
 let personajeY = canvas.height - 20 - personajeAlto;
 let puntaje = 0;
 let gameLoop;
-let limonX = canvas.width / 2;
+let limonX = 50;
 let limonY = 5;
 
 function iniciarJuego() {
@@ -15,7 +15,7 @@ function iniciarJuego() {
   document.getElementById("txtPuntaje").textContent = 0;
   personajeX = canvas.width / 2 - personajeAncho / 2;
   personajeY = canvas.height - 20 - personajeAlto;
-  limonX = canvas.width / 2;
+  limonX = 50;
   limonY = 5;
   clearInterval(gameLoop);
   gameLoop = setInterval(actualizar, 30);
@@ -25,7 +25,7 @@ function actualizar() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   dibujarSuelo();
   dibujarPersonaje();
-  pintarlimon();     // ← aquí se dibuja en cada frame
+  pintarlimon();
 }
 
 function dibujarSuelo() {
@@ -38,10 +38,28 @@ function dibujarPersonaje() {
   ctx.fillRect(personajeX, personajeY, personajeAncho, personajeAlto);
 }
 
-function moverIzquierda() { if (personajeX > 0) personajeX -= 20; }
-function moverDerecha() { if (personajeX + personajeAncho < canvas.width) personajeX += 20; }
+function hayColision() {
+  return (
+    limonX < personajeX + personajeAncho &&
+    limonX + 20 > personajeX &&
+    limonY < personajeY + personajeAlto &&
+    limonY + 20 > personajeY
+  );
+}
+
+function moverIzquierda() {
+  if (personajeX > 0) personajeX -= 20;
+  if (hayColision()) alert("ATRAPADO");
+}
+
+function moverDerecha() {
+  if (personajeX + personajeAncho < canvas.width) personajeX += 20;
+  if (hayColision()) alert("ATRAPADO");
+}
+
 function bajarLimon() {
-  limonY += 10;  
+  limonY += 10;
+  if (hayColision()) alert("ATRAPADO");
 }
 
 function pintarlimon() {
